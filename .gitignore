@@ -1,0 +1,69 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Local data, generated artifacts, and logs
+data/
+artifacts/
+execution_logs/
+logs/
+*.log
+
+# Large local documents and media
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.pdf
+*.xls
+*.xlsx
+*.csv
+*.tsv
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Node/Laravel leftovers if added later
+node_modules/
+vendor/
+public/build/
+storage/*.key
+storage/logs/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+bootstrap/cache/

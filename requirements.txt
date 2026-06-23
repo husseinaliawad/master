@@ -1,0 +1,13 @@
+﻿pandas
+numpy
+openpyxl
+scikit-learn
+scipy
+joblib
+streamlit
+
+# Cross-encoder / Transformers
+torch
+transformers
+sentence-transformers
+accelerate
