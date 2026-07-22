@@ -5,9 +5,11 @@ scikit-learn
 scipy
 joblib
 streamlit
+pyarrow
 
 # Cross-encoder / Transformers
 torch
+torchvision
 transformers
 sentence-transformers
 accelerate

@@ -20,7 +20,7 @@ max_per_company = st.slider(
     "Max results per company", min_value=1, max_value=5, value=2, step=1
 )
 use_filters = st.checkbox("Use query filters", value=True)
-use_rerank = st.checkbox("Use cross-encoder rerank", value=True)
+use_rerank = st.checkbox("Use cross-encoder rerank", value=False)
 
 if query.strip():
     recommender = load_recommender()
