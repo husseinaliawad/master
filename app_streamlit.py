@@ -1,10 +1,10 @@
-﻿import streamlit as st
-
-from src.recommend import HybridRecommender
+import streamlit as st
 
 
 @st.cache_resource
-def load_recommender() -> HybridRecommender:
+def load_recommender():
+    from src.recommend import HybridRecommender
+
     return HybridRecommender()
 
 
@@ -23,14 +23,22 @@ use_filters = st.checkbox("Use query filters", value=True)
 use_rerank = st.checkbox("Use cross-encoder rerank", value=False)
 
 if query.strip():
-    recommender = load_recommender()
-    results = recommender.recommend(
-        query,
-        k=k,
-        max_per_company=max_per_company,
-        use_filters=use_filters,
-        use_rerank=use_rerank,
-    )
+    try:
+        recommender = load_recommender()
+        results = recommender.recommend(
+            query,
+            k=k,
+            max_per_company=max_per_company,
+            use_filters=use_filters,
+            use_rerank=use_rerank,
+        )
+    except FileNotFoundError as exc:
+        st.error(f"Recommendation artifacts are missing: {exc}")
+        st.stop()
+    except Exception as exc:
+        st.error(f"Unable to load the recommendation engine: {exc}")
+        st.stop()
+
     if results.empty:
         st.warning("No results found.")
     else:
